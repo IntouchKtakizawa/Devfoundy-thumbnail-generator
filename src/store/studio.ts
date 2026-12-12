@@ -172,6 +172,19 @@ export const ops = {
 
 let saveTimer: ReturnType<typeof setTimeout> | undefined;
 
+const VIEWS: View[] = ['home', 'create', 'templates', 'projects', 'batch', 'brand', 'history', 'settings'];
+/** Initial view from the URL hash, read once at startup so deep links survive StrictMode's double effects. */
+function initialView(): View {
+  if (typeof location === 'undefined') return 'home';
+  const h = location.hash.replace('#/', '') as View;
+  return VIEWS.includes(h) ? h : 'home';
+}
+
+/** Keep the URL hash in step with the view (written here, not in an effect, so it cannot race the hash listener). */
+function syncHash(view: View) {
+  if (typeof location !== 'undefined' && location.hash !== `#/${view}`) history.replaceState(null, '', `#/${view}`);
+}
+
 export const useStudio = create<State>((set, get) => {
   /** Record history and apply a new doc. Coalesces rapid edits (typing, dragging sliders) into one undo step. */
   const commit = (next: ProjectDoc, coalesceKey?: string) => {
@@ -197,7 +210,7 @@ export const useStudio = create<State>((set, get) => {
   };
 
   return {
-    view: 'home',
+    view: initialView(),
     doc: null,
     past: [],
     future: [],
@@ -211,7 +224,10 @@ export const useStudio = create<State>((set, get) => {
     hydrated: false,
     recoverId: null,
 
-    setView: (view) => set({ view }),
+    setView: (view) => {
+      syncHash(view);
+      set({ view });
+    },
     toast: (kind, message) => {
       const id = uid('t');
       set({ toasts: [...get().toasts.slice(-3), { id, kind, message }] });
@@ -247,6 +263,7 @@ export const useStudio = create<State>((set, get) => {
       const format = input.format ?? FORMATS.find((f) => f.id === get().settings.defaultFormat) ?? FORMATS[0];
       const doc = makeDoc({ ...input, format });
       const recents = [doc.source.templateId, ...get().recents.filter((r) => r !== doc.source.templateId)].slice(0, 12);
+      syncHash('create');
       set({ doc, past: [], future: [], selectedId: null, view: 'create', recents, lastCoalesce: null });
       void kv.set('recents', recents);
       scheduleSave();
@@ -254,6 +271,7 @@ export const useStudio = create<State>((set, get) => {
     },
     openDoc: (doc) => {
       const fixed = hasTemplate(doc.source.templateId) ? doc : { ...doc, source: { ...doc.source, templateId: DEFAULT_TEMPLATE_ID } };
+      syncHash('create');
       set({ doc: fixed, past: [], future: [], selectedId: null, view: 'create', lastCoalesce: null });
     },
     closeDoc: () => set({ doc: null, past: [], future: [], selectedId: null }),

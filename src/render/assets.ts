@@ -2,7 +2,7 @@
 import { FONT } from '../brand/tokens';
 import { LOGO } from '../brand/tokens';
 
-type Entry = { img: HTMLImageElement; status: 'loading' | 'ok' | 'error'; promise: Promise<HTMLImageElement> };
+type Entry = { img: HTMLImageElement; status: 'loading' | 'ok' | 'error'; promise: Promise<HTMLImageElement>; failedAt?: number };
 const images = new Map<string, Entry>();
 const listeners = new Set<() => void>();
 
@@ -27,12 +27,14 @@ export function loadImage(src: string): Promise<HTMLImageElement> {
   entry.promise = new Promise<HTMLImageElement>((resolve, reject) => {
     img.onload = () => {
       entry.status = img.naturalWidth > 0 ? 'ok' : 'error';
+      if (entry.status === 'error') entry.failedAt = Date.now();
       notify();
       if (entry.status === 'ok') resolve(img);
       else reject(new Error(`Image decoded with zero size: ${src.slice(0, 60)}`));
     };
     img.onerror = () => {
       entry.status = 'error';
+      entry.failedAt = Date.now();
       notify();
       reject(new Error(`Failed to load image: ${src.slice(0, 60)}`));
     };
@@ -62,9 +64,16 @@ export function evictImage(src: string) {
   images.delete(src);
 }
 
+const LOGO_RETRY_MS = 4000;
+
+/**
+ * Resolve the official mark or reject. A failed load is retried, but at most once per LOGO_RETRY_MS: a failure
+ * notifies listeners and triggers re-validation, so retrying on every call would loop without ever reporting.
+ */
 export async function ensureLogo(): Promise<HTMLImageElement> {
   const src = logoSrc();
-  if (imageStatus(src) === 'error') evictImage(src);
+  const e = images.get(src);
+  if (e?.status === 'error' && Date.now() - (e.failedAt ?? 0) > LOGO_RETRY_MS) evictImage(src);
   return loadImage(src);
 }
 

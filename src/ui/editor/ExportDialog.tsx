@@ -1,11 +1,11 @@
 import { AlertTriangle, CheckCircle2, Download, FileJson, Loader2, ShieldAlert } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import type { ProjectDoc, Scene } from '../../core/types';
-import { exportFilename, formatBytes } from '../../core/util';
+import { exportFilename, formatBytes, slugify } from '../../core/util';
 import { validateScene } from '../../engine/validate';
 import { downloadBlob, encodeCanvas, ExportBlockedError, exportScene, projectToJson, renderValidated, thumbnailDataUrl, zipFiles, YT_LIMIT, type ImageFormat } from '../../export/exporter';
 import { history } from '../../lib/db';
-import { slugify } from '../../core/util';
+import { drawScene } from '../../render/draw';
 import { useStudio } from '../../store/studio';
 import { compose } from '../hooks';
 import { Button, Field, Modal, Segmented, Slider, Toggle } from '../components/primitives';
@@ -64,7 +64,6 @@ export function ExportDialog({ open, onClose, doc, scene, bulk }: { open: boolea
       const s = 320 / thumbScene.w;
       c.width = 320;
       c.height = Math.round(thumbScene.h * s);
-      const { drawScene } = await import('../../render/draw');
       const ctx = c.getContext('2d')!;
       ctx.scale(s, s);
       drawScene(ctx, thumbScene);
@@ -167,6 +166,10 @@ export function ExportDialog({ open, onClose, doc, scene, bulk }: { open: boolea
               ))}
             </div>
           </div>
+        ) : estimate === null ? (
+          <div className="flex items-center gap-2 text-[12px] text-fg-muted">
+            <Loader2 size={14} className="animate-spin" /> Checking branding…
+          </div>
         ) : (
           <div className="flex items-center gap-2 text-[12px] text-[#7fd1b9]">
             <CheckCircle2 size={14} /> Branding validated: official DevFoundy logo present, visible and on top.
@@ -189,7 +192,7 @@ export function ExportDialog({ open, onClose, doc, scene, bulk }: { open: boolea
               Export {bulk.size} variation{bulk.size > 1 ? 's' : ''} (ZIP)
             </Button>
           )}
-          <Button variant="primary" disabled={busy || blocked} icon={busy ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />} onClick={onExport} data-testid="export-download">
+          <Button variant="primary" disabled={busy || blocked || estimate === null} icon={busy ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />} onClick={onExport} data-testid="export-download">
             Download {format.toUpperCase()}
           </Button>
         </div>

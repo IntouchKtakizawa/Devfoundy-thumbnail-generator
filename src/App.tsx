@@ -40,9 +40,6 @@ export default function App() {
     return () => window.removeEventListener('hashchange', fromHash);
   }, [hydrate, setView]);
 
-  useEffect(() => {
-    if (location.hash !== `#/${view}`) history.replaceState(null, '', `#/${view}`);
-  }, [view]);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
