@@ -94,11 +94,11 @@ export function BatchView() {
           </Field>
           {mode === 'template' ? (
             <Field label="Template">
-              <Select value={templateId} onChange={setTemplateId} options={allTemplates().map((t) => ({ value: t.id, label: `${t.name} · ${t.category}` }))} />
+              <Select aria-label="Template" value={templateId} onChange={setTemplateId} options={allTemplates().map((t) => ({ value: t.id, label: `${t.name} · ${t.category}` }))} />
             </Field>
           ) : (
             <Field label="Collection" hint="rotates templates">
-              <Select value={collection} onChange={setCollection} options={COLLECTIONS.map((c) => ({ value: c.id, label: c.label }))} />
+              <Select aria-label="Collection" value={collection} onChange={setCollection} options={COLLECTIONS.map((c) => ({ value: c.id, label: c.label }))} />
             </Field>
           )}
           <Field label="Shared subtitle" hint="optional">
@@ -106,10 +106,10 @@ export function BatchView() {
           </Field>
           <div className="grid grid-cols-2 gap-2">
             <Field label="Format">
-              <Select value={format} onChange={setFormat} options={FORMATS.map((f) => ({ value: f.id, label: `${f.w}×${f.h}` }))} />
+              <Select aria-label="Format" value={format} onChange={setFormat} options={FORMATS.map((f) => ({ value: f.id, label: `${f.w}×${f.h}` }))} />
             </Field>
             <Field label="File type">
-              <Select value={exportFormat} onChange={setExportFormat} options={[{ value: 'png', label: 'PNG' }, { value: 'jpeg', label: 'JPEG' }, { value: 'webp', label: 'WebP' }]} />
+              <Select aria-label="File type" value={exportFormat} onChange={setExportFormat} options={[{ value: 'png', label: 'PNG' }, { value: 'jpeg', label: 'JPEG' }, { value: 'webp', label: 'WebP' }]} />
             </Field>
           </div>
           <Button variant="primary" className="h-10 w-full" icon={<Sparkles size={15} />} disabled={!titles.length} onClick={generate} data-testid="batch-generate">

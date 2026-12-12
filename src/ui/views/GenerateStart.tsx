@@ -67,7 +67,7 @@ export function GenerateStart() {
             <TextInput id="gen-sub" maxLength={120} placeholder="Supporting line" value={subtitle} onChange={(e) => setSubtitle(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && generate()} />
           </Field>
           <Field label="Format">
-            <Select value={format} onChange={setFormat} options={FORMATS.map((f) => ({ value: f.id, label: `${f.label} · ${f.w}×${f.h}` }))} />
+            <Select aria-label="Format" value={format} onChange={setFormat} options={FORMATS.map((f) => ({ value: f.id, label: `${f.label} · ${f.w}×${f.h}` }))} />
           </Field>
           <Button variant="primary" className="h-10 w-full text-[14px]" icon={<Sparkles size={16} />} onClick={generate} disabled={!title.trim()} data-testid="generate">
             Generate thumbnail

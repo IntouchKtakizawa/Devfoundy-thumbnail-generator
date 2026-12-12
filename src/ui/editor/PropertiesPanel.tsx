@@ -112,6 +112,7 @@ export function DesignPanel({ doc, onChangeTemplate }: { doc: ProjectDoc; onChan
       <section className="space-y-3">
         <SectionTitle>Format</SectionTitle>
         <Select
+          aria-label="Format"
           value={doc.format.id}
           onChange={(id) => (id === 'custom' ? setFormat(customFormat(doc.format.w, doc.format.h)) : setFormat(formatById(id)))}
           options={[...FORMATS.map((f) => ({ value: f.id, label: `${f.label} · ${f.w}×${f.h}` })), { value: 'custom' as const, label: 'Custom dimensions' }]}
@@ -122,7 +123,7 @@ export function DesignPanel({ doc, onChangeTemplate }: { doc: ProjectDoc; onChan
       <section className="space-y-3">
         <SectionTitle>Typography</SectionTitle>
         <Field label="Title font">
-          <Select value={(src.font ?? 'sans') as FontKey} onChange={(v) => setSource({ font: v === 'sans' ? undefined : v })} options={FONT_OPTIONS} />
+          <Select aria-label="Title font" value={(src.font ?? 'sans') as FontKey} onChange={(v) => setSource({ font: v === 'sans' ? undefined : v })} options={FONT_OPTIONS} />
         </Field>
         <Slider
           label="Title size"
@@ -369,10 +370,10 @@ function TextControls({ layer, up }: { layer: TextLayer; up: (p: Record<string, 
       <textarea aria-label="Text content" data-testid="layer-text" rows={2} value={txt} onChange={(e) => setTxt(e.target.value)} className={`${inputCls} resize-none`} />
       <div className="grid grid-cols-2 gap-2">
         <Field label="Font">
-          <Select value={(layer.font in FONT_LABELS ? layer.font : 'sans') as FontKey} onChange={(v) => up({ font: v })} options={FONT_OPTIONS} />
+          <Select aria-label="Font" value={(layer.font in FONT_LABELS ? layer.font : 'sans') as FontKey} onChange={(v) => up({ font: v })} options={FONT_OPTIONS} />
         </Field>
         <Field label="Weight">
-          <Select value={String(layer.weight)} onChange={(v) => up({ weight: Number(v) })} options={['400', '500', '600', '700', '800'].map((x) => ({ value: x, label: x }))} />
+          <Select aria-label="Weight" value={String(layer.weight)} onChange={(v) => up({ weight: Number(v) })} options={['400', '500', '600', '700', '800'].map((x) => ({ value: x, label: x }))} />
         </Field>
       </div>
       <Slider label="Max size" min={8} max={Math.max(400, layer.maxSize)} value={layer.maxSize} format={(v) => `${v}px`} onChange={(v) => up({ maxSize: v, minSize: Math.min(layer.minSize, v) }, 'maxSize')} />

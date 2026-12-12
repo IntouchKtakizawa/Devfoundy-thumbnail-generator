@@ -62,9 +62,23 @@ export const TextInput = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLIn
   return <input ref={ref} className={`${inputCls} h-8 ${className}`} {...rest} />;
 });
 
-export function Select<T extends string>({ value, onChange, options, id, className = '' }: { value: T; onChange: (v: T) => void; options: { value: T; label: string }[]; id?: string; className?: string }) {
+export function Select<T extends string>({
+  value,
+  onChange,
+  options,
+  id,
+  className = '',
+  'aria-label': ariaLabel,
+}: {
+  value: T;
+  onChange: (v: T) => void;
+  options: { value: T; label: string }[];
+  id?: string;
+  className?: string;
+  'aria-label'?: string;
+}) {
   return (
-    <select id={id} value={value} onChange={(e) => onChange(e.target.value as T)} className={`${inputCls} h-8 ${className}`}>
+    <select id={id} aria-label={ariaLabel} value={value} onChange={(e) => onChange(e.target.value as T)} className={`${inputCls} h-8 ${className}`}>
       {options.map((o) => (
         <option key={o.value} value={o.value}>
           {o.label}

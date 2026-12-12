@@ -241,7 +241,7 @@ export function SettingsView() {
       <section className="space-y-4">
         <SectionTitle>New thumbnails</SectionTitle>
         <Field label="Default format">
-          <Select value={settings.defaultFormat} onChange={(defaultFormat) => update({ defaultFormat })} options={FORMATS.map((f) => ({ value: f.id, label: `${f.label} · ${f.w}×${f.h}` }))} />
+          <Select aria-label="Default format" value={settings.defaultFormat} onChange={(defaultFormat) => update({ defaultFormat })} options={FORMATS.map((f) => ({ value: f.id, label: `${f.label} · ${f.w}×${f.h}` }))} />
         </Field>
         <Toggle label="Autosave" description="Save the open project to this browser after every change." checked={settings.autosave} onChange={(autosave) => update({ autosave })} />
       </section>
