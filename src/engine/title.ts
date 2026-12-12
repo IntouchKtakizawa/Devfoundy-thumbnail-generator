@@ -67,8 +67,9 @@ function wordScore(t: Token, tokens: Token[]): number {
   const prev = tokens[t.index - 1]?.norm;
   if (prev && ['is', 'are', 'of', 'how', 'why', 'the'].includes(prev)) s += 0.8;
   if (t.text.endsWith('?')) s += 0.6;
-  // Gerund-ish verbs are rarely the subject
+  // Gerunds and past-tense verbs are rarely the visual subject
   if (n.endsWith('ing') && !TECH.has(n)) s -= 1.2;
+  if (n.endsWith('ed') && n.length > 4 && !TECH.has(n)) s -= 1.5;
   return s;
 }
 
@@ -109,7 +110,7 @@ export function pickKeywords(title: string, manual: string[] = []): KeywordPick 
     if (tokens.length >= 3) {
       for (const dir of [-1, 1]) {
         let j = i + dir;
-        while (phrase.length < 3 && tokens[j] && scores[j] > 2.2 && !STOP.has(tokens[j].norm)) {
+        while (phrase.length < 3 && tokens[j] && scores[j] > 2.6 && !STOP.has(tokens[j].norm) && !/[?.!,:;]$/.test(tokens[dir < 0 ? j : j - 1].text)) {
           if (dir < 0) phrase.unshift(j);
           else phrase.push(j);
           j += dir;
