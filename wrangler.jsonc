@@ -1,0 +1,11 @@
+// Cloudflare Workers static-assets deployment. The app is a pure client-side SPA: no Worker script, no bindings.
+// Deploy (requires a Cloudflare account): npm run build && npx wrangler deploy
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "devfoundy-thumbnail-studio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
