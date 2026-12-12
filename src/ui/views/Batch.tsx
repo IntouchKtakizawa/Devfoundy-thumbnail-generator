@@ -184,15 +184,15 @@ function BatchCard({ item, onToggle, onRegenerate, onEdit }: { item: Item; onTog
         <div className="flex items-center justify-between gap-2">
           <span className="truncate text-[11px] text-fg-subtle">{getTemplate(item.doc.source.templateId).name}</span>
           {errors.length ? (
-            <span className="flex items-center gap-1 text-[11px] text-[#ff6b6b]" title={errors.map((e) => e.message).join('\n')}>
+            <span className="flex items-center gap-1 text-[11px] text-danger" title={errors.map((e) => e.message).join('\n')}>
               <ShieldAlert size={12} /> Blocked
             </span>
           ) : warnings.length ? (
-            <span className="flex items-center gap-1 text-[11px] text-[#ffb482]" title={warnings.map((e) => e.message).join('\n')}>
+            <span className="flex items-center gap-1 text-[11px] text-warn" title={warnings.map((e) => e.message).join('\n')}>
               <AlertTriangle size={12} /> Check
             </span>
           ) : (
-            <span className="flex items-center gap-1 text-[11px] text-[#7fd1b9]" data-testid="batch-valid">
+            <span className="flex items-center gap-1 text-[11px] text-ok" data-testid="batch-valid">
               <CheckCircle2 size={12} /> Valid
             </span>
           )}

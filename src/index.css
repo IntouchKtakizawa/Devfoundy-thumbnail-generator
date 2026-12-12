@@ -34,6 +34,11 @@
   --color-fg-muted: var(--ui-fg-muted);
   --color-fg-subtle: var(--ui-fg-subtle);
   --color-stage: var(--ui-stage);
+  --color-ok: var(--ui-ok);
+  --color-warn: var(--ui-warn);
+  --color-danger: var(--ui-danger);
+  --color-danger-fg: var(--ui-danger-fg);
+  --color-info: var(--ui-info);
 }
 
 :root {
@@ -47,6 +52,12 @@
   --ui-fg-muted: #5c585b;
   --ui-fg-subtle: #8a858a;
   --ui-stage: #e6e3da;
+  /* status colours, AA on the light panels */
+  --ui-ok: #17714f;
+  --ui-warn: #9a4a0b;
+  --ui-danger: #c03434;
+  --ui-danger-fg: #9f2a2a;
+  --ui-info: #3339a9;
   color-scheme: light;
 }
 .dark {
@@ -60,6 +71,11 @@
   --ui-fg-muted: #a8a3ad;
   --ui-fg-subtle: #6f6a75;
   --ui-stage: #08070b;
+  --ui-ok: #7fd1b9;
+  --ui-warn: #ffb482;
+  --ui-danger: #ff6b6b;
+  --ui-danger-fg: #ffb0b0;
+  --ui-info: #c0bbff;
   color-scheme: dark;
 }
 

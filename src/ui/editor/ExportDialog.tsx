@@ -147,7 +147,7 @@ export function ExportDialog({ open, onClose, doc, scene, bulk }: { open: boolea
             {estimate === null ? <Loader2 size={16} className="animate-spin" /> : estimate === 'blocked' ? '—' : formatBytes(estimate.bytes)}
           </div>
           {estimate && estimate !== 'blocked' && (
-            <div className={estimate.bytes > YT_LIMIT ? 'text-[#ffb482]' : 'text-fg-subtle'}>
+            <div className={estimate.bytes > YT_LIMIT ? 'text-warn' : 'text-fg-subtle'}>
               {estimate.bytes > YT_LIMIT ? 'Over YouTube’s 2 MB limit' : 'Within YouTube’s 2 MB limit'}
               {format !== 'png' && estimate.q !== quality / 100 && ` · quality ${Math.round(estimate.q * 100)}%`}
             </div>
@@ -157,7 +157,7 @@ export function ExportDialog({ open, onClose, doc, scene, bulk }: { open: boolea
 
       <div className="mt-4 space-y-1.5" data-testid="export-checks">
         {blocked ? (
-          <div className="flex items-start gap-2 rounded-md border border-[#ff6b6b55] bg-[#ff6b6b10] p-2.5 text-[12px] text-[#ffb0b0]">
+          <div className="flex items-start gap-2 rounded-md border border-danger/35 bg-danger/5 p-2.5 text-[12px] text-danger-fg">
             <ShieldAlert size={15} className="mt-px shrink-0" />
             <div>
               <div className="font-semibold">Export blocked</div>
@@ -171,12 +171,12 @@ export function ExportDialog({ open, onClose, doc, scene, bulk }: { open: boolea
             <Loader2 size={14} className="animate-spin" /> Checking branding…
           </div>
         ) : (
-          <div className="flex items-center gap-2 text-[12px] text-[#7fd1b9]">
+          <div className="flex items-center gap-2 text-[12px] text-ok">
             <CheckCircle2 size={14} /> Branding validated: official DevFoundy logo present, visible and on top.
           </div>
         )}
         {warnings.map((w) => (
-          <div key={w.code + w.layerId} className="flex items-center gap-2 text-[12px] text-[#ffb482]">
+          <div key={w.code + w.layerId} className="flex items-center gap-2 text-[12px] text-warn">
             <AlertTriangle size={13} /> {w.message}
           </div>
         ))}

@@ -125,7 +125,7 @@ export function ProjectsView() {
                 <button aria-label={`Duplicate ${p.name}`} className="rounded p-1.5 text-fg-subtle hover:bg-raised hover:text-fg" onClick={() => void duplicate(p)}>
                   <Copy size={13} />
                 </button>
-                <button aria-label={`Delete ${p.name}`} className="rounded p-1.5 text-fg-subtle hover:bg-raised hover:text-[#ff6b6b]" onClick={() => setConfirm(p)}>
+                <button aria-label={`Delete ${p.name}`} className="rounded p-1.5 text-fg-subtle hover:bg-raised hover:text-danger" onClick={() => setConfirm(p)}>
                   <Trash2 size={13} />
                 </button>
               </div>

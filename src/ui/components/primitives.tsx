@@ -6,7 +6,7 @@ const VARIANT: Record<Variant, string> = {
   primary: 'bg-brand text-[#160b08] hover:bg-[#ff7552] font-semibold',
   secondary: 'bg-raised text-fg border border-line-strong hover:border-fg-subtle',
   ghost: 'text-fg-muted hover:text-fg hover:bg-raised',
-  danger: 'text-[#ff6b6b] border border-line-strong hover:bg-[#ff6b6b14]',
+  danger: 'text-danger border border-line-strong hover:bg-danger/10',
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; size?: 'sm' | 'md'; icon?: ReactNode }>(

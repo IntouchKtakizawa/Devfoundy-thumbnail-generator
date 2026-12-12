@@ -100,7 +100,7 @@ function Toasts() {
     <div className="pointer-events-none fixed bottom-4 right-4 z-[60] flex w-[360px] flex-col gap-2" aria-live="polite" role="status">
       {toasts.map((t) => (
         <div key={t.id} className="anim-in pointer-events-auto flex items-start gap-2 rounded-md border border-line-strong bg-raised px-3 py-2.5 text-[13px] shadow-xl" data-testid={`toast-${t.kind}`}>
-          {t.kind === 'success' ? <CheckCircle2 size={15} className="mt-px shrink-0 text-[#7fd1b9]" /> : t.kind === 'error' ? <XCircle size={15} className="mt-px shrink-0 text-[#ff6b6b]" /> : <Info size={15} className="mt-px shrink-0 text-blue-light" />}
+          {t.kind === 'success' ? <CheckCircle2 size={15} className="mt-px shrink-0 text-ok" /> : t.kind === 'error' ? <XCircle size={15} className="mt-px shrink-0 text-danger" /> : <Info size={15} className="mt-px shrink-0 text-info" />}
           <span className="flex-1">{t.message}</span>
           <button className="text-fg-subtle hover:text-fg" aria-label="Dismiss" onClick={() => dismiss(t.id)}>
             ×

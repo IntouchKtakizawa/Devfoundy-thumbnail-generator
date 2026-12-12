@@ -129,7 +129,7 @@ export function BrandKitView() {
                 <div className="text-[12px]">
                   <div className="font-medium">{f.label}</div>
                   <div className="text-fg-subtle">{f.role}</div>
-                  <div className={`mt-1 flex items-center gap-1 ${brandAvailable ? 'text-[#7fd1b9]' : 'text-[#ffb482]'}`}>
+                  <div className={`mt-1 flex items-center gap-1 ${brandAvailable ? 'text-ok' : 'text-warn'}`}>
                     {brandAvailable ? <Check size={12} /> : <X size={12} />}
                     {brandAvailable ? `${f.brand} active` : `${f.brand} not installed: using ${f.fallback} (bundled, OFL)`}
                   </div>
