@@ -10,11 +10,11 @@ import { CATEGORIES } from '../../src/templates/types';
 import { TITLES } from './fixtures';
 
 const SPEC_NAMES: Record<string, string[]> = {
-  technology: ['Futuristic Technology', 'Cyber Grid', 'AI Intelligence', 'Neural Network', 'Circuit Board', 'Digital Infrastructure', 'Quantum Computing', 'Terminal Interface'],
-  educational: ['Clean Educational', 'Computer Science Explained', 'Did You Know', 'Science Explained', 'Mathematics Explained', 'Visual Learning', 'Concept Breakdown', 'Academic Minimalism'],
-  cinematic: ['The Future Is Built', 'Cinematic Dark', 'Epic Technology', 'Dramatic Spotlight', 'High Contrast Trailer', 'Atmospheric Gradient', 'Documentary', 'Product Reveal'],
-  developer: ['Code Editor', 'GitHub Inspired', 'Developer Workspace', 'Software Architecture', 'Debugging', 'Programming Tutorial', 'Open Source', 'System Design'],
-  marketing: ['Product Announcement', 'New Course Launch', 'DevFoundy Academy', 'Feature Announcement', 'Major Update', 'Premium Minimalist', 'Bold Typography', 'Breaking Technology News'],
+  Technology: ['Futuristic Technology', 'Cyber Grid', 'AI Intelligence', 'Neural Network', 'Circuit Board', 'Digital Infrastructure', 'Quantum Computing', 'Terminal Interface'],
+  Educational: ['Clean Educational', 'Computer Science Explained', 'Did You Know', 'Science Explained', 'Mathematics Explained', 'Visual Learning', 'Concept Breakdown', 'Academic Minimalism'],
+  Cinematic: ['The Future Is Built', 'Cinematic Dark', 'Epic Technology', 'Dramatic Spotlight', 'High Contrast Trailer', 'Atmospheric Gradient', 'Documentary', 'Product Reveal'],
+  Developer: ['Code Editor', 'GitHub Inspired', 'Developer Workspace', 'Software Architecture', 'Debugging', 'Programming Tutorial', 'Open Source', 'System Design'],
+  Marketing: ['Product Announcement', 'New Course Launch', 'DevFoundy Academy', 'Feature Announcement', 'Major Update', 'Premium Minimalist', 'Bold Typography', 'Breaking Technology News'],
 };
 
 const ALL_FORMATS = [...FORMATS, customFormat(1500, 500), customFormat(800, 1200)];
@@ -31,8 +31,8 @@ describe('template registry', () => {
     expect(t.length).toBe(40);
     expect(new Set(t.map((x) => x.id)).size).toBe(40);
     for (const c of CATEGORIES) {
-      const names = t.filter((x) => x.category === c.id).map((x) => x.name);
-      expect(names.sort(), c.id).toEqual([...SPEC_NAMES[c.id]].sort());
+      const names = t.filter((x) => x.category === c).map((x) => x.name);
+      expect(names.sort(), c).toEqual([...SPEC_NAMES[c]].sort());
     }
   });
 

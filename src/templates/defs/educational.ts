@@ -205,7 +205,7 @@ const csExplained: TemplateDef = {
 
 const didYouKnow: TemplateDef = {
   id: 'did-you-know',
-  name: 'Did You Know?',
+  name: 'Did You Know',
   category: 'Educational',
   collections: ['educational', 'academy'],
   description: 'A big orange "Did you know?" speech bubble sticker over warm paper, with the headline underneath.',
