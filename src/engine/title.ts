@@ -116,6 +116,18 @@ export function pickKeywords(title: string, manual: string[] = []): KeywordPick 
           j += dir;
         }
       }
+      // acronym + noun is one concept ("QR Codes", "CPU Cache"): never split it
+      const last = phrase[phrase.length - 1];
+      const next = tokens[last + 1];
+      if (
+        phrase.length < 3 &&
+        next &&
+        /^[A-Z0-9]{2,5}$/.test(tokens[last].text) &&
+        !/[?.!,:;]$/.test(tokens[last].text) &&
+        !STOP.has(next.norm) &&
+        scores[last + 1] > 0
+      )
+        phrase.push(last + 1);
     }
     // never emphasise the whole title unless it is one or two words
     if (phrase.length >= tokens.length && tokens.length > 2) phrase.splice(0, phrase.length, i);
