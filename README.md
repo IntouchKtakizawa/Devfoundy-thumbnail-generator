@@ -1,0 +1,1 @@
+# Devfoundy-thumbnail-generator
