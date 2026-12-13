@@ -97,7 +97,7 @@ export const ACADEMY_URL_SHORT = 'devfoundyacadamy.is-cool.dev';
 export const WEBSITE_URL = 'https://devfoundy.devfoundy.workers.dev/';
 
 export const LOGO = {
-  src: '/brand/mark.svg',
+  src: `${import.meta.env.BASE_URL}brand/mark.svg`,
   /** Wordmark is "DevFoundy" followed by an orange full stop (BRAND_GUIDELINES.md). */
   wordmark: 'DevFoundy',
   /** Clear space around the lockup as a fraction of the mark size. */
