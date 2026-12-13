@@ -1,5 +1,6 @@
 import { CheckCircle2, FolderOpen, History, Home as HomeIcon, Info, LayoutTemplate, ListPlus, Palette, PenTool, Settings, XCircle } from 'lucide-react';
 import { useEffect } from 'react';
+import { LOGO } from './brand/tokens';
 import { LOGO_ID } from './engine/logo';
 import { useStudio, type View } from './store/studio';
 import { Editor } from './ui/views/Editor';
@@ -51,7 +52,7 @@ export default function App() {
     <div className="flex h-full">
       <nav className="flex w-[212px] shrink-0 flex-col border-r border-line bg-panel" aria-label="Main">
         <div className="flex h-12 items-center gap-2.5 border-b border-line px-4">
-          <img src="/brand/mark.svg" alt="" className="h-6 w-6" />
+          <img src={LOGO.src} alt="" className="h-6 w-6" />
           <div className="leading-tight">
             <div className="text-[14px] font-extrabold tracking-[-0.04em]">
               DevFoundy<span className="text-brand">.</span>
